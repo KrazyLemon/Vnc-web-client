@@ -1,0 +1,46 @@
+services:
+  #         ------------------------- Contenedor NGINX Actua coomo proxy server  --------------------------------- #
+  nginx:          
+    image: nginx:stable
+    container_name: nginx_proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/certs:/etc/nginx/certs:ro   # pon aquí fullchain.pem y privkey.pem
+      # - ./nginx/htpasswd:/etc/nginx/htpasswd:ro # opcional, para auth básica
+    restart: unless-stopped
+    depends_on:
+      - websockify
+    #  - novnc
+    networks:
+      - proxy_network
+  #         ------------------------- Contenedor WebSockify Convierte VNC en WebSokcet para su transmición en red  --------------------------------- #
+  websockify: 
+    image: python:3.11-slim
+    container_name: websockify
+    ports:
+      - "5901:5901"
+    volumes:
+      - ./websockify:/websockify
+    command: >
+      sh -c "pip install --upgrade pip --no-cache-dir websockify==0.10.0 && websockify 5901 192.168.1.59:5900"
+    restart: unless-stopped
+    networks:
+      - proxy_network
+  #         ------------------------- Contenedor NoVNC recibe el vnc y lo expone en una pagina web  --------------------------------- #
+  # novnc:          
+  #   image: consol/novnc:latest
+  #   container_name: novnc
+  #   environment:
+  #     - VNC_PORT=5900
+  #   # command: /bin/sh -c "x11vnc -forever -rfbport 5900 -shared" # si la imagen lo requiere - pero normalmente solo sirve websockify
+  #   restart: unless-stopped
+  #   networks:
+  #     - proxy_network
+
+networks:         
+  proxy_network:
+    driver: bridge
+

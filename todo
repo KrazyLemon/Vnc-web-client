@@ -1,0 +1,64 @@
+TODO: Auditoría del proyecto para /c:/Users/Usuario/Documents/Docker/UBUNTU/HMI_REMOTE
+
+Resumen
+- [ ] El directorio del proyecto está actualmente vacío. A continuación hay una lista priorizada de elementos comunes y artefactos recomendados para que el proyecto sea usable y mantenible.
+
+Esenciales (primero agregar)
+- [ ] README.md: propósito del proyecto, inicio rápido, visión general de la arquitectura, contacto/mantenedor.
+- [ ] LICENSE: elegir y añadir una licencia (MIT, Apache, etc.).
+- [ ] .gitignore: ignorar artefactos de compilación, archivos del SO y secretos.
+- [ ] Estructura de código: añadir `src/` o `app/` con un punto de entrada inicial (por ejemplo, `main.py`, `index.js`).
+- [ ] Manifesto / dependencias:
+    - [ ] Python: `requirements.txt` o `pyproject.toml` / `setup.cfg`
+    - [ ] Node: `package.json`
+    - [ ] Otros: el manifiesto apropiado para el runtime.
+- [ ] Dockerfile: instrucciones para construir la imagen (la ruta sugiere uso de Docker).
+- [ ] `docker-compose.yml` (si hay múltiples servicios o entorno de desarrollo).
+- [ ] `.env.example`: listar las variables de entorno necesarias (NO incluir secretos reales).
+
+Calidad & CI
+- [ ] Tests: pruebas unitarias e integración, configuración del runner (pytest, jest, etc.).
+- [ ] CI/CD: configuración (p. ej., `.github/workflows/ci.yml`) para ejecutar tests y build.
+- [ ] Linter y formateador: configuración (`.eslintrc`, `.flake8`, `.prettierrc`, `pyproject.toml`/Black).
+- [ ] Reporte de cobertura de código (opcional pero recomendado).
+
+Documentación & proceso
+- [ ] CONTRIBUTING.md: guía de incorporación y contribución.
+- [ ] CODE_OF_CONDUCT.md.
+- [ ] CHANGELOG.md o notas de lanzamiento periódicas.
+- [ ] Carpeta de arquitectura/docs: especificaciones de protocolo, formatos de mensajes, requisitos HMI, diagramas.
+- [ ] Plantillas de issues y pull requests (GitHub/GitLab).
+
+Seguridad & operaciones
+- [ ] SECURITY.md y política de divulgación responsable.
+- [ ] Notas sobre gestión de secretos (qué no deberías commitear).
+- [ ] Escaneo automatizado de vulnerabilidades (dependabot, renovate).
+- [ ] Usuario de runtime, puertos y límites de recursos para Docker/Kubernetes.
+
+Empaquetado & releases
+- [ ] Estrategia de versionado (semver) y automatización de releases.
+- [ ] Scripts de build/packaging (`Makefile`, `scripts/`).
+
+Observabilidad & monitoreo
+- [ ] Configuración de logging: nivel y formato de logs de ejemplo.
+- [ ] Endpoints de healthcheck y readiness/liveness (si aplica).
+- [ ] Integración con monitoreo/exportadores (si aplica).
+
+Ejemplos & demos
+- [ ] Ejemplo mínimo ejecutable o demo "hola mundo".
+- [ ] Archivos de configuración de ejemplo para despliegues típicos.
+
+Opcional pero útil
+- [ ] Mockups/interfaz de usuario para la HMI.
+- [ ] Documentación de interfaces de hardware si la HMI interactúa con dispositivos.
+- [ ] Pruebas de rendimiento/benchmark.
+- [ ] Archivos de internacionalización si habrá soporte multi-idioma.
+
+Siguientes pasos (prácticos)
+1. [ ] Crear `README.md` y `LICENSE`.
+2. [ ] Añadir un archivo fuente mínimo (`src/main.*`) y un `Dockerfile` simple para poder ejecutar la app.
+3. [ ] Añadir `.gitignore` y `.env.example`.
+4. [ ] Añadir workflow de CI que instale dependencias y ejecute tests.
+5. [ ] Ampliar tests y documentación de forma iterativa.
+
+Si lo deseas, puedo generar la estructura básica (README.md, .gitignore, Dockerfile, `src/main.py`, `requirements.txt`, `.env.example`) — dime qué lenguaje/runtime planeas usar.
