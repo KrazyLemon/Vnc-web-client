@@ -1,0 +1,72 @@
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# IDEs / editors
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+pip-wheel-metadata/
+*.egg-info/
+build/
+dist/
+
+# Node (if present)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Docker / compose
+docker-compose.override.yml
+docker-compose.*.yml
+.docker/
+
+# Logs and runtime files
+*.log
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+
+# Environment / secrets
+.env
+.env.*.local
+credentials
+secrets/
+*.pem
+*.key
+
+# Test / coverage
+.coverage
+coverage/
+htmlcov/
+.pytest_cache/
+
+# Binary / build artifacts
+*.o
+*.so
+*.dll
+*.exe
+*.class
+*.jar
+*.war
+*.ear
+
+# Editor swap/backups
+*~
+*.swp
+*.swo
